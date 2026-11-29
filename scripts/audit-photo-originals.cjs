@@ -30,7 +30,7 @@ for (const n of [17,11,12,14,13,15,48,19,18,26,32,31,23,25,22,27,43,36,40,37,34,
 sources['autumn-37']='H:/Unbenannter Export/37.jpg';
 sources['autumn-38']='H:/Unbenannter Export/38.jpg';
 sources['autumn-35']='H:/Unbenannter Export/35.jpg';
-sources['autumn-17']='H:/Unbenannter Export/17.jpg';
+sources['autumn-17']='H:/Unbenannter Export/17-2.jpg';
 sources['autumn-11']='H:/Unbenannter Export/11.jpg';
 sources['autumn-14']='H:/Unbenannter Export/16-2.jpg';
 sources['autumn-13']='H:/Unbenannter Export/10.jpg';
