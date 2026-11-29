@@ -351,3 +351,20 @@ h1,h2,h3,.collection-card strong,.direction-card strong{letter-spacing:normal;fo
 
 /* Both author text areas share the section right edge. */
 #about.about-photographer .about-identity>p{width:100%;max-width:none}
+
+
+@media (min-width: 701px) {
+  .gallery.autumn-gallery {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(12px, 2vw, 28px);
+    align-items: center;
+  }
+
+  .autumn-gallery .photo-card {
+    grid-column: span var(--photo-span);
+  }
+
+  .autumn-gallery .photo-card img {
+    max-height: 80vh;
+  }
+}
