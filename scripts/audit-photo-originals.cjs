@@ -30,6 +30,15 @@ for (const n of [17,11,12,14,13,15,48,19,18,26,32,31,23,25,22,27,43,36,40,37,34,
 sources['autumn-37']='H:/Unbenannter Export/37.jpg';
 sources['autumn-38']='H:/Unbenannter Export/38.jpg';
 sources['autumn-35']='H:/Unbenannter Export/35.jpg';
+sources['autumn-17']='H:/Unbenannter Export/17.jpg';
+sources['autumn-11']='H:/Unbenannter Export/11.jpg';
+sources['autumn-12']='H:/Unbenannter Export/12.jpg';
+sources['autumn-14']='H:/Unbenannter Export/16.jpg';
+sources['autumn-13']='H:/Unbenannter Export/10.jpg';
+sources['autumn-15']='H:/Unbenannter Export/15.jpg';
+sources['autumn-48']='H:/Unbenannter Export/48.jpg';
+sources['autumn-19']='H:/Unbenannter Export/19.jpg';
+sources['autumn-18']='H:/Unbenannter Export/18.jpg';
 const authorOriginals=[{id:'author-portrait'}];
 const audit=[...data,...authorOriginals].map(p=>{const source=sources[p.id];return {id:p.id,source:source||null,exists:!!source&&fs.existsSync(source),bytes:source&&fs.existsSync(source)?fs.statSync(source).size:0};});
 if(require.main===module){fs.writeFileSync('photo-originals-audit.json',JSON.stringify(audit,null,2));console.log(JSON.stringify({count:audit.length,found:audit.filter(p=>p.exists).length,totalMiB:Math.round(audit.reduce((sum,p)=>sum+p.bytes,0)/1048576),missing:audit.filter(p=>!p.exists)},null,2));}
