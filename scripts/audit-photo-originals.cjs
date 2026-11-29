@@ -32,7 +32,6 @@ sources['autumn-38']='H:/Unbenannter Export/38.jpg';
 sources['autumn-35']='H:/Unbenannter Export/35.jpg';
 sources['autumn-17']='H:/Unbenannter Export/17.jpg';
 sources['autumn-11']='H:/Unbenannter Export/11.jpg';
-sources['autumn-12']='H:/Unbenannter Export/12.jpg';
 sources['autumn-14']='H:/Unbenannter Export/16.jpg';
 sources['autumn-13']='H:/Unbenannter Export/10.jpg';
 sources['autumn-15']='H:/Unbenannter Export/15.jpg';
