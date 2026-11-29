@@ -193,6 +193,17 @@ collections.push({"id":"beneath-the-canopy","group":"landscape","cover":"forest-
 }
 {const c=collections.find(c=>c.id==='childrens-fantasy-world');const removed=c.photos[1];c.photos.splice(1,1);if(c.cover===removed)c.cover=c.photos[0];if(!collections.some(c=>c.photos.includes(removed))){const i=order.indexOf(removed);if(i!==-1)order.splice(i,1);}}
 collections.find(c=>c.id==='childrens-fantasy-world').descriptions={"uk":"Дитяча уява, гра й маленькі відкриття.","ru":"Детское воображение, игра и маленькие открытия.","en":"Childhood imagination, play and little discoveries.","de":"Kindliche Fantasie, Spiel und kleine Entdeckungen.","pl":"Dziecięca wyobraźnia, zabawa i małe odkrycia."};
+collections.push({"id":"red-berries","names":{"ru":"Красные ягоды","uk":"Червоні ягоди","en":"Red Berries","de":"Rote Beeren","pl":"Czerwone jagody"},"group":"botanical","cover":"autumn-17","photos":["autumn-17","autumn-11","autumn-12","autumn-14","autumn-13","autumn-15","autumn-48","autumn-19","autumn-18"],"descriptions":{"ru":"","uk":"","en":"","de":"","pl":""}},
+  {"id":"last-leaves","names":{"ru":"Последние листья","uk":"Останнє листя","en":"The Last Leaves","de":"Die letzten Blätter","pl":"Ostatnie liście"},"group":"botanical","cover":"autumn-26","photos":["autumn-26","autumn-32","autumn-31","autumn-23","autumn-25","autumn-22","autumn-27"],"descriptions":{"ru":"","uk":"","en":"","de":"","pl":""}},
+  {"id":"copper-fruit","names":{"ru":"Медные плоды","uk":"Мідні плоди","en":"Copper Fruit","de":"Kupferfarbene Früchte","pl":"Miedziane owoce"},"group":"botanical","cover":"autumn-43","photos":["autumn-43","autumn-36","autumn-40","autumn-37","autumn-34","autumn-41","autumn-38","autumn-39","autumn-42","autumn-45","autumn-46"],"descriptions":{"ru":"","uk":"","en":"","de":"","pl":""}});
+order.push(...["autumn-17","autumn-11","autumn-12","autumn-14","autumn-13","autumn-15","autumn-48","autumn-19","autumn-18","autumn-26","autumn-32","autumn-31","autumn-23","autumn-25","autumn-22","autumn-27","autumn-43","autumn-36","autumn-40","autumn-37","autumn-34","autumn-41","autumn-38","autumn-39","autumn-42","autumn-45","autumn-46"]);
+const autumnFrameLabels = {uk:"Кадр",ru:"Кадр",en:"Frame",de:"Aufnahme",pl:"Kadr"};
+window.PHOTOS.forEach((photo, index) => {
+  if (!/^autumn-\d+$/.test(photo.id)) return;
+  for (const [language, label] of Object.entries(autumnFrameLabels)) {
+    COPY[language].titles[index] = label + " " + photo.id.slice("autumn-".length);
+  }
+});
 const photos=order.filter(id=>id!=='forsythia-glow').map(id=>({...window.PHOTOS.find(p=>p.id===id),index:window.PHOTOS.findIndex(p=>p.id===id)}));
 for(const collection of collections){collection.photos=collection.photos.filter(id=>id!=='forsythia-glow');}
 const allCollections = {uk:'Усі добірки', ru:'Все подборки', en:'All collections', de:'Alle Sammlungen', pl:'Wszystkie kolekcje'};
