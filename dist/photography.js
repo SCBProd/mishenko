@@ -247,9 +247,8 @@ const darkCityPhotos = [
   ["dark-dresden-rooflines","Линии крыш","Лінії дахів","Rooflines","Dachlinien","Linie dachów"],
   ["dark-dresden-baroque-roof","Барокко над крышами","Бароко над дахами","Baroque Above the Rooftops","Barock über den Dächern","Barok nad dachami"],
   ["dark-dresden-lantern","Фонарь старого города","Ліхтар старого міста","Old Town Lantern","Altstadtlaterne","Latarnia starego miasta"],
-  ["dark-dresden-arcade-star","Звезда под аркадами","Зірка під аркадами","Star Beneath the Arcades","Stern unter den Arkaden","Gwiazda pod arkadami"],
   ["dark-dresden-round-towers","Круглые башни","Круглі вежі","Round Towers","Runde Türme","Okrągłe wieże"],
-  ["dark-dresden-tower-framed","Башня между фасадами","Вежа між фасадами","Tower Between the Façades","Turm zwischen den Fassaden","Wieża między fasadami"],
+  ["dark-dresden-arcade-star","Звезда под аркадами","Зірка під аркадами","Star Beneath the Arcades","Stern unter den Arkaden","Gwiazda pod arkadami"],
 ];
 const darkCityIds = darkCityPhotos.map(([id, ...titles]) => {
   const index = window.PHOTOS.findIndex(photo => photo.id === id);
