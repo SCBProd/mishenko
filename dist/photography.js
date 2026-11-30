@@ -248,7 +248,6 @@ const darkCityPhotos = [
   ["dark-dresden-round-towers","Круглые башни","Круглі вежі","Round Towers","Runde Türme","Okrągłe wieże"],
   ["dark-dresden-rooflines","Линии крыш","Лінії дахів","Rooflines","Dachlinien","Linie dachów"],
   ["dark-dresden-tower-framed","Башня между фасадами","Вежа між фасадами","Tower Between the Façades","Turm zwischen den Fassaden","Wieża między fasadami"],
-  ["dark-dresden-silhouettes","Силуэты на крыше","Силуети на даху","Rooftop Silhouettes","Silhouetten auf dem Dach","Sylwetki na dachu"],
   ["dark-dresden-stag","Олень у арки","Олень біля арки","Stag by the Arch","Hirsch am Bogen","Jeleń przy arkadzie"],
   ["dark-dresden-stone-arch","Каменная арка","Кам’яна арка","Stone Arch","Steinbogen","Kamienny łuk"],
 ];
