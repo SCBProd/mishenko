@@ -41,7 +41,7 @@ sources['autumn-18']='H:/Unbenannter Export/18.jpg';
 sources['autumn-28']='H:/FREIBERG/Новая папка (3)/28.jpg';
 sources['autumn-24']='H:/FREIBERG/Новая папка (3)/24.jpg';
 sources['autumn-21']='H:/FREIBERG/Новая папка (3)/21.jpg';
-sources['dark-cover']='H:/FREIBERG/30.jpg';
+sources['dark-cover']='H:/FOTOS/Dramatic Black and White Storm Clouds Filling the Sky.jpg';
 sources['sky-evening-glow']='H:/FOTOS/Dramatic Dark Blue Clouds and Soft Pastel Evening Sky Background.jpg';
 const authorOriginals=[{id:'author-portrait'}];
 const audit=[...data,...authorOriginals].map(p=>{const source=sources[p.id];return {id:p.id,source:source||null,exists:!!source&&fs.existsSync(source),bytes:source&&fs.existsSync(source)?fs.statSync(source).size:0};});
