@@ -241,9 +241,9 @@ for (const [language, title] of Object.entries({ru:"Вечерний просв�
 const darkCityPhotos = [
   ["dark-dresden-warrior","Каменный воин","Кам’яний воїн","Stone Warrior","Steinerner Krieger","Kamienny wojownik"],
   ["dark-dresden-ornament","Резьба по камню","Різьблення по каменю","Carved Stone","Steinornamente","Kamienne zdobienia"],
-  ["dark-dresden-arcade-star","Звезда под аркадами","Зірка під аркадами","Star Beneath the Arcades","Stern unter den Arkaden","Gwiazda pod arkadami"],
-  ["dark-dresden-baroque-roof","Барокко над крышами","Бароко над дахами","Baroque Above the Rooftops","Barock über den Dächern","Barok nad dachami"],
   ["dark-dresden-facades","Ритм фасадов","Ритм фасадів","Rhythm of the Façades","Rhythmus der Fassaden","Rytm fasad"],
+  ["dark-dresden-baroque-roof","Барокко над крышами","Бароко над дахами","Baroque Above the Rooftops","Barock über den Dächern","Barok nad dachami"],
+  ["dark-dresden-arcade-star","Звезда под аркадами","Зірка під аркадами","Star Beneath the Arcades","Stern unter den Arkaden","Gwiazda pod arkadami"],
   ["dark-dresden-frauenkirche","Купол над Дрезденом","Купол над Дрезденом","Dome Above Dresden","Kuppel über Dresden","Kopuła nad Dreznem"],
   ["dark-dresden-lantern","Фонарь старого города","Ліхтар старого міста","Old Town Lantern","Altstadtlaterne","Latarnia starego miasta"],
   ["dark-dresden-round-towers","Круглые башни","Круглі вежі","Round Towers","Runde Türme","Okrągłe wieże"],
