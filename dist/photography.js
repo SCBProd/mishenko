@@ -263,6 +263,14 @@ const darkCityIds = darkCityPhotos.map(([id, ...titles]) => {
   return id;
 });
 order.push(...darkCityIds);
+collections.push({
+  id: 'dark-dresden',
+  group: 'monochrome',
+  cover: 'dark-dresden-tower-framed',
+  photos: darkCityIds,
+  names: {ru:'Дрезден',uk:'Дрезден',en:'Dresden',de:'Dresden',pl:'Drezno'},
+  descriptions: {}
+});
 
 const photos=order.filter(id=>id!=='forsythia-glow').map(id=>({...window.PHOTOS.find(p=>p.id===id),index:window.PHOTOS.findIndex(p=>p.id===id)}));
 for(const collection of collections){collection.photos=collection.photos.filter(id=>id!=='forsythia-glow');}
@@ -300,13 +308,13 @@ const heroPhotos=photos.slice(0,1);
 let lang='uk', active='all', activeCollection=null, current=0, heroCurrent=0, returnTo=null;
 const read=k=>{try{return localStorage.getItem(k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const queryLang=new URLSearchParams(location.search).get('lang');lang=COPY[queryLang]?queryLang:(COPY[read('km-hub-language')]?read('km-hub-language'):'uk');
-const asset=p=>{const photo=window.PHOTOS.find(photo=>photo.id===p.id);if(!photo?.original)throw new Error(`Missing original photograph: ${p.id}`);return photo.original;},title=p=>COPY[lang].titles[p.index],groupTitle=g=>COPY[lang].groups[groups.indexOf(g)], visible=()=>active==='monochrome'?monochromeSections[activeMonoSection].ids.map(id=>photos.find(p=>p.id===id)):activeCollection?collections.find(c=>c.id===activeCollection).photos.map(id=>photos.find(p=>p.id===id)):[];
+const asset=p=>{const photo=window.PHOTOS.find(photo=>photo.id===p.id);if(!photo?.original)throw new Error(`Missing original photograph: ${p.id}`);return photo.original;},title=p=>COPY[lang].titles[p.index],groupTitle=g=>COPY[lang].groups[groups.indexOf(g)], visible=()=>activeCollection?collections.find(c=>c.id===activeCollection).photos.map(id=>photos.find(p=>p.id===id)):[];
 const expand='<span class="expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></span>';
 function filter(group,scroll=false){active=group;activeCollection=null;const url=new URL(location.href);url.searchParams.delete('series');if(group==='all')url.searchParams.delete('group');else url.searchParams.set('group',group);history.replaceState(null,'',url);renderGallery();if(!scroll)document.querySelector('#filters [aria-pressed="true"]').focus();if(scroll)$('#photographs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
 
 function selectCollection(id){activeCollection=id;if(id)active=collections.find(c=>c.id===id).group;const url=new URL(location.href);if(id)url.searchParams.set('series',id);else url.searchParams.delete('series');history.replaceState(null,'',url);current=0;renderGallery();if(id){requestAnimationFrame(()=>$('#gallery').scrollIntoView({block:'start',behavior:'instant'}));}else{(document.querySelector('#collection-nav [aria-pressed="true"]') || document.querySelector('#collection-nav button'))?.focus({preventScroll:true});}}
 let activeMonoSection=2;
-const monochromeSections=[{"names":{"ru":"Портреты","uk":"Портрети","en":"Portraits","de":"Porträts","pl":"Portrety"},"ids":[]},{"names":{"ru":"Индивидуальная","uk":"Індивідуальна","en":"Individual","de":"Einzel","pl":"Indywidualna"},"ids":[]},{"names":{"ru":"Репортажная","uk":"Репортажна","en":"Reportage","de":"Reportage","pl":"Reportażowa"},"ids":[]},{"names":{"ru":"Город","uk":"Місто","en":"City","de":"Stadt","pl":"Miasto"},"ids":darkCityIds},{"names":{"ru":"Пейзаж","uk":"Пейзаж","en":"Landscape","de":"Landschaft","pl":"Krajobraz"},"ids":[]},{"names":{"ru":"Ботаника","uk":"Ботаніка","en":"Botanical","de":"Botanik","pl":"Botanika"},"ids":[]},{"names":{"ru":"Фактуры","uk":"Фактури","en":"Textures","de":"Texturen","pl":"Faktury"},"ids":[]}];
+const monochromeSections=[{"names":{"ru":"Портреты","uk":"Портрети","en":"Portraits","de":"Porträts","pl":"Portrety"},"ids":[]},{"names":{"ru":"Индивидуальная","uk":"Індивідуальна","en":"Individual","de":"Einzel","pl":"Indywidualna"},"ids":[]},{"names":{"ru":"Репортажная","uk":"Репортажна","en":"Reportage","de":"Reportage","pl":"Reportażowa"},"ids":[]},{"names":{"ru":"Город","uk":"Місто","en":"City","de":"Stadt","pl":"Miasto"},"ids":["dark-dresden"]},{"names":{"ru":"Пейзаж","uk":"Пейзаж","en":"Landscape","de":"Landschaft","pl":"Krajobraz"},"ids":[]},{"names":{"ru":"Ботаника","uk":"Ботаніка","en":"Botanical","de":"Botanik","pl":"Botanika"},"ids":[]},{"names":{"ru":"Фактуры","uk":"Фактури","en":"Textures","de":"Texturen","pl":"Faktury"},"ids":[]}];
 const peopleSections = [
   {names:{uk:'Індивідуальна',ru:'Индивидуальная',en:'Individual',de:'Einzel',pl:'Indywidualna'}, ids:['individual-sessions','anastasia-yellow-accent']},
   {names:{uk:'Сімейна',ru:'Семейная',en:'Family',de:'Familie',pl:'Rodzinna'}, ids:[]},
@@ -345,10 +353,24 @@ function renderCollections() {
   if(active==='monochrome'){
     nav.hidden=false;const panel=document.createElement('div');panel.className='people-menu';panel.setAttribute('role','group');panel.setAttribute('aria-label',groupTitle(active));
     const label=document.createElement('span');label.className='people-menu-label';label.textContent=({ru:'Темы',uk:'Теми',en:'Themes',de:'Themen',pl:'Tematy'})[lang];panel.append(label);
-    monochromeSections.forEach((section,index)=>{const button=document.createElement('button');button.type='button';const name=document.createElement('span');name.textContent=section.names[lang];const count=document.createElement('small');count.textContent=String(section.ids.length).padStart(2,'0');button.append(name,count);button.setAttribute('aria-pressed',String(index===activeMonoSection));button.onclick=()=>{activeMonoSection=index;current=0;renderGallery();document.querySelector('#collection-nav [aria-pressed="true"]')?.focus({preventScroll:true});};panel.append(button);});nav.append(panel);
-    if(!monochromeSections[activeMonoSection].ids.length){const empty=document.createElement('p');empty.className='collection-empty collection-description';empty.textContent=comingSoon[lang];nav.append(empty);}return;
+    const selectSection = index => {
+      activeMonoSection = index;
+      selectCollection(null);
+    };
+    const select = document.createElement('select');
+    select.className = 'people-menu-select';
+    select.setAttribute('aria-label', label.textContent);
+    select.onchange = () => selectSection(Number(select.value));
+    panel.append(select);
+    monochromeSections.forEach((section,index)=>{const total = section.ids.length;
+      const option = new Option(section.names[lang] + ' · ' + total, index);
+      option.selected = index === activeMonoSection;
+      select.append(option);
+      const button=document.createElement('button');button.type='button';const name=document.createElement('span');name.textContent=section.names[lang];const count=document.createElement('small');count.textContent=String(total).padStart(2,'0');button.append(name,count);button.setAttribute('aria-pressed',String(index===activeMonoSection));button.onclick=()=>selectSection(index);panel.append(button);});nav.append(panel);
+    if (!activeCollection) renderSectionCards(nav, monochromeSections[activeMonoSection], collections);
+    return;
   }
-  const choices = collections.filter(c => active === 'all' || c.group === active);
+  const choices = collections.filter(c => active === 'all' ? c.group !== 'monochrome' : c.group === active);
   const collectionOrder=active==='all'?allCollectionOrder:categoryCollectionOrder[active];
   if(collectionOrder)choices.sort((a,b)=>{const rank=id=>{const i=collectionOrder.indexOf(id);return i<0?Infinity:i};return rank(a.id)-rank(b.id)});
   nav.hidden = choices.length === 0;
@@ -396,7 +418,10 @@ function renderCollections() {
     return;
   }
 
-  const direction = peopleSections[activePeopleSection];
+  renderSectionCards(nav, peopleSections[activePeopleSection], choices);
+}
+
+function renderSectionCards(nav, direction, choices) {
   const matching = direction.ids.map(id => choices.find(c => c.id === id)).filter(Boolean);
   if (matching.length) {
     const grid = document.createElement('div');
@@ -410,7 +435,7 @@ function renderCollections() {
   }
 }
 
-function renderGallery(){$('#photographs').classList.toggle('people-collection',(active==='people'&&!!activeCollection)||active==='monochrome');const c=COPY[lang];$('#gallery-title').textContent=activeCollection?collections.find(c=>c.id===activeCollection).names[lang]:(active==='all'?allCollections[lang]:groupTitle(active));renderCollections();$('#count').hidden=!activeCollection;$('#count').textContent=activeCollection?String(visible().length).padStart(2,'0')+' / PHOTOGRAPHY':'';$('#filters').replaceChildren();['all',...groups].forEach(g=>{const b=document.createElement('button');b.textContent=g==='all'?allCollections[lang]:groupTitle(g);b.setAttribute('aria-pressed',String(active===g));b.onclick=()=>filter(g);$('#filters').append(b)});$('#gallery').replaceChildren();visible().forEach((p,i)=>{const f=document.createElement('figure');f.className='photo-card';const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',title(p));const img=document.createElement('img');img.src=asset(p,720);img.width=p.width;img.height=p.height;img.alt=title(p);img.loading='lazy';img.decoding='async';b.append(img);b.insertAdjacentHTML('beforeend',expand);b.onclick=()=>openViewer(i,b);const cap=document.createElement('figcaption');const t=document.createElement('span');t.textContent=title(p);const s=document.createElement('small');s.textContent=groupTitle(p.group);cap.append(t,s);f.append(b,cap);$('#gallery').append(f)});}
+function renderGallery(){$('#photographs').classList.toggle('people-collection',(active==='people'||active==='monochrome')&&!!activeCollection);const c=COPY[lang];$('#gallery-title').textContent=activeCollection?collections.find(c=>c.id===activeCollection).names[lang]:(active==='all'?allCollections[lang]:groupTitle(active));renderCollections();$('#count').hidden=!activeCollection;$('#count').textContent=activeCollection?String(visible().length).padStart(2,'0')+' / PHOTOGRAPHY':'';$('#filters').replaceChildren();['all',...groups].forEach(g=>{const b=document.createElement('button');b.textContent=g==='all'?allCollections[lang]:groupTitle(g);b.setAttribute('aria-pressed',String(active===g));b.onclick=()=>filter(g);$('#filters').append(b)});$('#gallery').replaceChildren();visible().forEach((p,i)=>{const f=document.createElement('figure');f.className='photo-card';const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',title(p));const img=document.createElement('img');img.src=asset(p,720);img.width=p.width;img.height=p.height;img.alt=title(p);img.loading='lazy';img.decoding='async';b.append(img);b.insertAdjacentHTML('beforeend',expand);b.onclick=()=>openViewer(i,b);const cap=document.createElement('figcaption');const t=document.createElement('span');t.textContent=title(p);const s=document.createElement('small');s.textContent=groupTitle(p.group);cap.append(t,s);f.append(b,cap);$('#gallery').append(f)});}
 function render(){const c=COPY[lang];document.documentElement.lang=lang;document.title=({uk:'Фотографія',ru:'Фотография',en:'Photography',de:'Fotografie',pl:'Fotografia'})[lang]+' — Krystyna Mishchenko';document.querySelectorAll('[data-t]').forEach(e=>{const v=c[e.dataset.t];if(['headline','contactTitle'].includes(e.dataset.t))e.innerHTML=v;else e.textContent=v});document.querySelector('.portrait-credit').textContent=({ru:'Фото',uk:'Фото',en:'Photo',de:'Foto',pl:'Fot.'}[lang])+': Mariia Valenko';document.querySelector('.photo-author-discipline').textContent=({ru:'Люди · Город · Природа',uk:'Люди · Місто · Природа',en:'People · City · Nature',de:'Menschen · Stadt · Natur',pl:'Ludzie · Miasto · Natura'}[lang]);const about=document.querySelector('.about-copy');const aboutParagraphs=[c.aboutLead,c.aboutText,c.aboutClosing].flatMap(text=>text.split('\n\n')).map((text,i)=>{const p=document.createElement('p');if(i===0)p.className='about-lead';p.textContent=text;return p});about.replaceChildren(...aboutParagraphs.slice(0,4));if(aboutParagraphs.length>4){const details=document.createElement('details');details.className='about-more';const summary=document.createElement('summary');const labels={ru:['Читать дальше','Свернуть'],uk:['Читати далі','Згорнути'],en:['Read more','Show less'],de:['Weiterlesen','Weniger anzeigen'],pl:['Czytaj dalej','Zwiń']}[lang];const closed=document.createElement('span');closed.className='about-more-closed';closed.textContent=labels[0];const opened=document.createElement('span');opened.className='about-more-open';opened.textContent=labels[1];summary.append(closed,opened);details.append(summary,...aboutParagraphs.slice(4));about.append(details);}const aboutSection=document.querySelector('#about');const identity=aboutSection.querySelector('.about-identity');const portrait=aboutSection.querySelector('.about-portrait');const eyebrow=aboutSection.querySelector('.about-eyebrow');const quote=aboutSection.querySelector('#about-title');identity.querySelectorAll('.about-lead,.about-intro-extra').forEach(p=>p.remove());identity.prepend(eyebrow);identity.append(quote,aboutParagraphs[0]);if(aboutParagraphs[1]){aboutParagraphs[1].classList.add('about-intro-extra');identity.append(aboutParagraphs[1]);}aboutSection.prepend(portrait);$('#language').value=lang;document.querySelectorAll('a[href="index.html"], #hub-return').forEach(a=>{a.href='concepts.html?lang='+lang});renderHero();$('#series-grid').replaceChildren();groups.forEach((g,i)=>{const p=window.PHOTOS.find(p=>p.id===covers[i]),b=document.createElement('button');b.className='series-card';const img=document.createElement('img');img.src=g==='monochrome'?asset(p):'assets/photography/covers/'+(g==='people'?'people-portrait':p.id)+'-520.png';img.alt=groupTitle(g);img.loading='lazy';img.width=p.width;img.height=p.height;const s=document.createElement('span');s.className='series-name';s.textContent=groupTitle(g);const count=document.createElement('small');count.textContent=String(photos.filter(p=>p.group===g).length).padStart(2,'0');s.append(count);b.append(img,s);b.onclick=()=>filter(g,true);$('#series-grid').append(b)});const selected=$('#shoot-type').selectedIndex;$('#shoot-type').replaceChildren(...c.types.map(t=>new Option(t,t)));$('#shoot-type').selectedIndex=Math.max(0,selected);['close','prev','next'].forEach(id=>$('#'+id).setAttribute('aria-label',c[id]));$('#filters').setAttribute('aria-label',c.series);$('#viewer').setAttribute('aria-label',c.all);renderGallery();themeLabel();if($('#viewer').open)showImage();}
 function themeLabel(){const light=document.documentElement.dataset.theme==='light',button=$('#theme'),key=light?'dark':'light';button.setAttribute('aria-label',COPY[lang][key]);button.setAttribute('title',COPY[lang][key]);button.setAttribute('aria-pressed',String(light));button.querySelector('.theme-label').textContent=({uk:['Світла','Темна'],ru:['Светлая','Тёмная'],en:['Light','Dark'],de:['Hell','Dunkel'],pl:['Jasny','Ciemny']})[lang][light?1:0];button.querySelector('svg').innerHTML=light?'<path d="M20 15.5A9 9 0 0 1 8.5 4a9 9 0 1 0 11.5 11.5Z"/>':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>';document.querySelector('meta[name="theme-color"]').content=light?'#f2eee6':'#171c18';}
 document.documentElement.dataset.theme=read('km-photography-theme')==='light'?'light':'dark';
@@ -438,6 +463,10 @@ function initializeGalleryRoute(){
  const requestedCollection=collections.find(c=>c.id===(url.searchParams.get('series')==='river-bend'?'stone-horizon':url.searchParams.get('series')));
  active=groups.includes(requestedGroup)?requestedGroup:(requestedCollection?.group||'all');
  activeCollection=null;
+ if(active==='monochrome'&&requestedCollection?.group===active){
+  const section=monochromeSections.findIndex(direction=>direction.ids.includes(requestedCollection.id));
+  if(section!==-1)activeMonoSection=section;
+ }
  url.searchParams.delete('series');
  if(active==='all')url.searchParams.delete('group');else url.searchParams.set('group',active);
  history.replaceState(null,'',url);
