@@ -238,6 +238,32 @@ for (const [language, title] of Object.entries({ru:"Вечерний просв�
   COPY[language].titles[eveningGlowIndex] = title;
 }
 
+const darkCityPhotos = [
+  ["dark-dresden-warrior","Каменный воин","Кам’яний воїн","Stone Warrior","Steinerner Krieger","Kamienny wojownik"],
+  ["dark-dresden-ornament","Резьба по камню","Різьблення по каменю","Carved Stone","Steinornamente","Kamienne zdobienia"],
+  ["dark-dresden-arcade-star","Звезда под аркадами","Зірка під аркадами","Star Beneath the Arcades","Stern unter den Arkaden","Gwiazda pod arkadami"],
+  ["dark-dresden-baroque-roof","Барокко над крышами","Бароко над дахами","Baroque Above the Rooftops","Barock über den Dächern","Barok nad dachami"],
+  ["dark-dresden-facades","Ритм фасадов","Ритм фасадів","Rhythm of the Façades","Rhythmus der Fassaden","Rytm fasad"],
+  ["dark-dresden-frauenkirche","Купол над Дрезденом","Купол над Дрезденом","Dome Above Dresden","Kuppel über Dresden","Kopuła nad Dreznem"],
+  ["dark-dresden-lantern","Фонарь старого города","Ліхтар старого міста","Old Town Lantern","Altstadtlaterne","Latarnia starego miasta"],
+  ["dark-dresden-round-towers","Круглые башни","Круглі вежі","Round Towers","Runde Türme","Okrągłe wieże"],
+  ["dark-dresden-rooflines","Линии крыш","Лінії дахів","Rooflines","Dachlinien","Linie dachów"],
+  ["dark-dresden-tower-framed","Башня между фасадами","Вежа між фасадами","Tower Between the Façades","Turm zwischen den Fassaden","Wieża między fasadami"],
+  ["dark-dresden-silhouettes","Силуэты на крыше","Силуети на даху","Rooftop Silhouettes","Silhouetten auf dem Dach","Sylwetki na dachu"],
+  ["dark-dresden-stag","Олень у арки","Олень біля арки","Stag by the Arch","Hirsch am Bogen","Jeleń przy arkadzie"],
+  ["dark-dresden-stone-arch","Каменная арка","Кам’яна арка","Stone Arch","Steinbogen","Kamienny łuk"],
+  ["dark-dresden-baroque-figures","Фигуры на фасаде","Постаті на фасаді","Figures on the Façade","Figuren an der Fassade","Figury na fasadzie"],
+  ["dark-dresden-spire","Шпиль над улицей","Шпиль над вулицею","Spire Above the Street","Turmspitze über der Straße","Iglica nad ulicą"],
+];
+const darkCityIds = darkCityPhotos.map(([id, ...titles]) => {
+  const index = window.PHOTOS.findIndex(photo => photo.id === id);
+  ["ru", "uk", "en", "de", "pl"].forEach((language, position) => {
+    COPY[language].titles[index] = titles[position];
+  });
+  return id;
+});
+order.push(...darkCityIds);
+
 const photos=order.filter(id=>id!=='forsythia-glow').map(id=>({...window.PHOTOS.find(p=>p.id===id),index:window.PHOTOS.findIndex(p=>p.id===id)}));
 for(const collection of collections){collection.photos=collection.photos.filter(id=>id!=='forsythia-glow');}
 const allCollections = {uk:'Усі добірки', ru:'Все подборки', en:'All collections', de:'Alle Sammlungen', pl:'Wszystkie kolekcje'};
@@ -280,7 +306,7 @@ function filter(group,scroll=false){active=group;activeCollection=null;const url
 
 function selectCollection(id){activeCollection=id;if(id)active=collections.find(c=>c.id===id).group;const url=new URL(location.href);if(id)url.searchParams.set('series',id);else url.searchParams.delete('series');history.replaceState(null,'',url);current=0;renderGallery();if(id){requestAnimationFrame(()=>$('#gallery').scrollIntoView({block:'start',behavior:'instant'}));}else{(document.querySelector('#collection-nav [aria-pressed="true"]') || document.querySelector('#collection-nav button'))?.focus({preventScroll:true});}}
 let activeMonoSection=2;
-const monochromeSections=[{"names":{"ru":"Портреты","uk":"Портрети","en":"Portraits","de":"Porträts","pl":"Portrety"},"ids":[]},{"names":{"ru":"Индивидуальная","uk":"Індивідуальна","en":"Individual","de":"Einzel","pl":"Indywidualna"},"ids":[]},{"names":{"ru":"Репортажная","uk":"Репортажна","en":"Reportage","de":"Reportage","pl":"Reportażowa"},"ids":[]},{"names":{"ru":"Город","uk":"Місто","en":"City","de":"Stadt","pl":"Miasto"},"ids":[]},{"names":{"ru":"Пейзаж","uk":"Пейзаж","en":"Landscape","de":"Landschaft","pl":"Krajobraz"},"ids":[]},{"names":{"ru":"Ботаника","uk":"Ботаніка","en":"Botanical","de":"Botanik","pl":"Botanika"},"ids":[]},{"names":{"ru":"Фактуры","uk":"Фактури","en":"Textures","de":"Texturen","pl":"Faktury"},"ids":[]}];
+const monochromeSections=[{"names":{"ru":"Портреты","uk":"Портрети","en":"Portraits","de":"Porträts","pl":"Portrety"},"ids":[]},{"names":{"ru":"Индивидуальная","uk":"Індивідуальна","en":"Individual","de":"Einzel","pl":"Indywidualna"},"ids":[]},{"names":{"ru":"Репортажная","uk":"Репортажна","en":"Reportage","de":"Reportage","pl":"Reportażowa"},"ids":[]},{"names":{"ru":"Город","uk":"Місто","en":"City","de":"Stadt","pl":"Miasto"},"ids":darkCityIds},{"names":{"ru":"Пейзаж","uk":"Пейзаж","en":"Landscape","de":"Landschaft","pl":"Krajobraz"},"ids":[]},{"names":{"ru":"Ботаника","uk":"Ботаніка","en":"Botanical","de":"Botanik","pl":"Botanika"},"ids":[]},{"names":{"ru":"Фактуры","uk":"Фактури","en":"Textures","de":"Texturen","pl":"Faktury"},"ids":[]}];
 const peopleSections = [
   {names:{uk:'Індивідуальна',ru:'Индивидуальная',en:'Individual',de:'Einzel',pl:'Indywidualna'}, ids:['individual-sessions','anastasia-yellow-accent']},
   {names:{uk:'Сімейна',ru:'Семейная',en:'Family',de:'Familie',pl:'Rodzinna'}, ids:[]},
