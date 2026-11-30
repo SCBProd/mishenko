@@ -251,8 +251,6 @@ const darkCityPhotos = [
   ["dark-dresden-silhouettes","Силуэты на крыше","Силуети на даху","Rooftop Silhouettes","Silhouetten auf dem Dach","Sylwetki na dachu"],
   ["dark-dresden-stag","Олень у арки","Олень біля арки","Stag by the Arch","Hirsch am Bogen","Jeleń przy arkadzie"],
   ["dark-dresden-stone-arch","Каменная арка","Кам’яна арка","Stone Arch","Steinbogen","Kamienny łuk"],
-  ["dark-dresden-baroque-figures","Фигуры на фасаде","Постаті на фасаді","Figures on the Façade","Figuren an der Fassade","Figury na fasadzie"],
-  ["dark-dresden-spire","Шпиль над улицей","Шпиль над вулицею","Spire Above the Street","Turmspitze über der Straße","Iglica nad ulicą"],
 ];
 const darkCityIds = darkCityPhotos.map(([id, ...titles]) => {
   const index = window.PHOTOS.findIndex(photo => photo.id === id);
