@@ -59,6 +59,26 @@ sources["dark-dresden-stag"] = dresdenDirectory + "Decorative Deer Head Sculptur
 sources["dark-dresden-stone-arch"] = dresdenDirectory + "Ornate Stone Archway and Historic Architectural Decorations.jpg";
 sources["dark-dresden-baroque-figures"] = dresdenDirectory + "Ornate Baroque Sculptures and Decorative Stone Facade in Dresden.jpg";
 sources["dark-dresden-spire"] = dresdenDirectory + "Ornate Historic European Tower Framed by Classical Buildings.jpg";
+const chocolateDirectory = "H:/FOTOS/SUBJECT/ANASTASIA TRUBAKOVA/плакатно-журнальна обробка/";
+sources["handmade-chocolates-0317-2"] = chocolateDirectory + "_DSC0317-2.jpg";
+sources["handmade-chocolates-0322"] = chocolateDirectory + "_DSC0322.jpg";
+sources["handmade-chocolates-0333"] = chocolateDirectory + "_DSC0333.jpg";
+sources["handmade-chocolates-0373"] = chocolateDirectory + "_DSC0373.jpg";
+sources["handmade-chocolates-0345-2"] = chocolateDirectory + "_DSC0345-2.jpg";
+sources["handmade-chocolates-0346"] = chocolateDirectory + "_DSC0346.jpg";
+sources["handmade-chocolates-0350"] = chocolateDirectory + "_DSC0350.jpg";
+sources["handmade-chocolates-0357"] = chocolateDirectory + "_DSC0357.jpg";
+sources["handmade-chocolates-0364"] = chocolateDirectory + "_DSC0364.jpg";
+sources["handmade-chocolates-0390-2"] = chocolateDirectory + "_DSC0390-2.jpg";
+sources["handmade-chocolates-0406"] = chocolateDirectory + "_DSC0406.jpg";
+sources["handmade-chocolates-0406-3"] = chocolateDirectory + "_DSC0406-3.jpg";
+sources["handmade-chocolates-0411-2"] = chocolateDirectory + "_DSC0411-2.jpg";
+sources["handmade-chocolates-0406-5"] = chocolateDirectory + "_DSC0406-5.jpg";
+sources["handmade-chocolates-0412"] = chocolateDirectory + "_DSC0412.jpg";
+sources["handmade-chocolates-0412-6"] = chocolateDirectory + "_DSC0412-6.jpg";
+sources["handmade-chocolates-0412-4"] = chocolateDirectory + "_DSC0412-4.jpg";
+sources["handmade-chocolates-0428-2"] = chocolateDirectory + "_DSC0428-2.jpg";
+sources["handmade-chocolates-0433"] = chocolateDirectory + "_DSC0433.jpg";
 const authorOriginals=[{id:'author-portrait'}];
 const audit=[...data,...authorOriginals].map(p=>{const source=sources[p.id];return {id:p.id,source:source||null,exists:!!source&&fs.existsSync(source),bytes:source&&fs.existsSync(source)?fs.statSync(source).size:0};});
 if(require.main===module){fs.writeFileSync('photo-originals-audit.json',JSON.stringify(audit,null,2));console.log(JSON.stringify({count:audit.length,found:audit.filter(p=>p.exists).length,totalMiB:Math.round(audit.reduce((sum,p)=>sum+p.bytes,0)/1048576),missing:audit.filter(p=>!p.exists)},null,2));}
