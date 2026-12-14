@@ -268,7 +268,41 @@ collections.push({
 });
 
 
-const chocolatePhotos = ["handmade-chocolates-0317-2","handmade-chocolates-0322","handmade-chocolates-0333","handmade-chocolates-0373","handmade-chocolates-0345-2","handmade-chocolates-0346","handmade-chocolates-0350","handmade-chocolates-0357","handmade-chocolates-0364","handmade-chocolates-0390-2","handmade-chocolates-0406","handmade-chocolates-0406-3","handmade-chocolates-0411-2","handmade-chocolates-0406-5","handmade-chocolates-0412","handmade-chocolates-0412-6","handmade-chocolates-0412-4","handmade-chocolates-0428-2","handmade-chocolates-0433"];
+const chocolatePhotos = [
+  'handmade-chocolates-0317-2',
+  'handmade-chocolates-0322',
+  'handmade-chocolates-0333',
+  'handmade-chocolates-0373',
+  'handmade-chocolates-0345-2',
+  'handmade-chocolates-0346',
+  'handmade-chocolates-0350',
+  'handmade-chocolates-0357',
+  'handmade-chocolates-0364',
+  'handmade-chocolates-0390-2',
+  'handmade-chocolates-0406',
+  'handmade-chocolates-0406-3',
+  'handmade-chocolates-0411-2',
+  'handmade-chocolates-0406-5',
+  'handmade-chocolates-0412',
+  'handmade-chocolates-0412-6',
+  'handmade-chocolates-0412-4',
+  'handmade-chocolates-0428-2',
+  'handmade-chocolates-0433',
+  'handmade-chocolates-0436',
+  'handmade-chocolates-0434',
+  'handmade-chocolates-0435',
+  'handmade-chocolates-0438',
+  'handmade-chocolates-0444-2',
+  'handmade-chocolates-0446-2',
+  'handmade-chocolates-0448-2',
+  'handmade-chocolates-0454',
+  'handmade-chocolates-0456-2',
+  'handmade-chocolates-0457',
+  'handmade-chocolates-0466',
+  'handmade-chocolates-0475',
+  'handmade-chocolates-0485',
+  'handmade-chocolates-0484',
+];
 const chocolateCover = 'handmade-chocolates-0428-2';
 groups.push('product');
 covers.push(chocolateCover);
