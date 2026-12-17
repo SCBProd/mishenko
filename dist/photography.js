@@ -270,15 +270,15 @@ collections.push({
 
 const chocolatePhotos = [
   'handmade-chocolates-0317-2',
+  'handmade-chocolates-0373',
+  'handmade-chocolates-0357',
   'handmade-chocolates-0364',
   'handmade-chocolates-0390-2',
   'handmade-chocolates-0485',
   'handmade-chocolates-0484',
-  'handmade-chocolates-0373',
   'handmade-chocolates-0454',
   'handmade-chocolates-0350',
   'handmade-chocolates-0346',
-  'handmade-chocolates-0357',
   'handmade-chocolates-0322',
   'handmade-chocolates-0333',
   'handmade-chocolates-0406-3',
