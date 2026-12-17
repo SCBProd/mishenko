@@ -291,7 +291,7 @@ const chocolatePhotos = [
 ];
 const chocolateCover = 'handmade-chocolates-0428-2';
 groups.push('product');
-covers.push(chocolateCover);
+covers.push('handmade-chocolates-0484');
 for (const [language, name] of Object.entries({
   ru: 'Предметная съёмка', uk: 'Предметна зйомка', en: 'Product photography',
   de: 'Produktfotografie', pl: 'Fotografia produktowa'
