@@ -269,7 +269,6 @@ collections.push({
 
 
 const chocolatePhotos = [
-  'handmade-chocolates-0317-2',
   'handmade-chocolates-0373',
   'handmade-chocolates-0357',
   'handmade-chocolates-0364',
