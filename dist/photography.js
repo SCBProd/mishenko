@@ -298,10 +298,9 @@ for (const [language, name] of Object.entries({
 })) {
   COPY[language].groups.push(name);
 }
-const chocolateNames = {
-  ru: 'Конфеты ручной работы', uk: 'Цукерки ручної роботи', en: 'Handmade chocolates',
-  de: 'Handgemachte Pralinen', pl: 'Ręcznie robione praliny'
-};
+const chocolateNames = Object.fromEntries(
+  ['ru', 'uk', 'en', 'de', 'pl'].map(language => [language, 'Praline Privée'])
+);
 const chocolateTitles = {
   // Russian, Ukrainian, English, German and Polish.
   '0373': ['Ассорти в отражении', 'Асорті у віддзеркаленні', 'An Assortment Reflected', 'Pralinen im Spiegelbild', 'Praliny w odbiciu'],
