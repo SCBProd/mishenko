@@ -288,7 +288,6 @@ const chocolatePhotos = [
   'handmade-chocolates-0444-2',
   'handmade-chocolates-0448-2',
   'handmade-chocolates-0390-2',
-  'handmade-chocolates-0346',
 ];
 const chocolateCover = 'handmade-chocolates-0428-2';
 groups.push('product');
