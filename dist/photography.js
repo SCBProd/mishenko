@@ -280,7 +280,6 @@ const chocolatePhotos = [
   'handmade-chocolates-0350',
   'handmade-chocolates-0346',
   'handmade-chocolates-0322',
-  'handmade-chocolates-0333',
   'handmade-chocolates-0406-3',
   'handmade-chocolates-0406-5',
   'handmade-chocolates-0412',
