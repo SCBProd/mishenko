@@ -289,7 +289,7 @@ const chocolatePhotos = [
   'handmade-chocolates-0448-2',
   'handmade-chocolates-0406-5',
 ];
-const chocolateCover = 'handmade-chocolates-0428-2';
+const chocolateCover = 'handmade-chocolates-0468-cover';
 groups.push('product');
 covers.push('handmade-chocolates-0484');
 for (const [language, name] of Object.entries({
@@ -302,12 +302,35 @@ const chocolateNames = {
   ru: 'Конфеты ручной работы', uk: 'Цукерки ручної роботи', en: 'Handmade chocolates',
   de: 'Handgemachte Pralinen', pl: 'Ręcznie robione praliny'
 };
-chocolatePhotos.forEach((id, position) => {
+const chocolateTitles = {
+  // Russian, Ukrainian, English, German and Polish.
+  '0373': ['Ассорти в отражении', 'Асорті у віддзеркаленні', 'An Assortment Reflected', 'Pralinen im Spiegelbild', 'Praliny w odbiciu'],
+  '0428-2': ['Шоколадная мозаика', 'Шоколадна мозаїка', 'Chocolate Mosaic', 'Schokoladenmosaik', 'Czekoladowa mozaika'],
+  '0484': ['В центре — шоколад', 'У центрі — шоколад', 'Chocolate at the Center', 'Schokolade im Mittelpunkt', 'Czekolada w centrum'],
+  '0357': ['Тёмный шоколад и миндаль', 'Темний шоколад і мигдаль', 'Dark Chocolate and Almonds', 'Dunkle Schokolade und Mandeln', 'Gorzka czekolada i migdały'],
+  '0466': ['Три посыпки', 'Три обсипки', 'Three Coatings', 'Drei Toppings', 'Trzy posypki'],
+  '0485': ['Миндальный акцент', 'Мигдальний акцент', 'An Almond Accent', 'Mandelakzent', 'Migdałowy akcent'],
+  '0436': ['Золотистая крошка', 'Золотиста крихта', 'Golden Crumbs', 'Goldene Streusel', 'Złocista kruszonka'],
+  '0454': ['Какао и шоколадные осколки', 'Какао й уламки шоколаду', 'Cocoa and Chocolate Shards', 'Kakao und Schokoladensplitter', 'Kakao i odłamki czekolady'],
+  '0350': ['Миндаль в ряд', 'Мигдаль у ряд', 'Almonds in a Row', 'Mandeln in einer Reihe', 'Migdały w szeregu'],
+  '0390-2': ['Четыре отражения', 'Чотири віддзеркалення', 'Four Reflections', 'Vier Spiegelbilder', 'Cztery odbicia'],
+  '0433': ['Ассорти у края', 'Асорті біля краю', 'Assortment at the Edge', 'Pralinen am Rand', 'Praliny na skraju'],
+  '0434': ['Миндальные лепестки', 'Мигдальні пелюстки', 'Almond Petals', 'Mandelblütenblätter', 'Migdałowe płatki'],
+  '0446-2': ['Шоколадный натюрморт', 'Шоколадний натюрморт', 'Chocolate Still Life', 'Schokoladenstillleben', 'Czekoladowa martwa natura'],
+  '0456-2': ['Миндаль, орехи и кокос', 'Мигдаль, горіхи й кокос', 'Almonds, Nuts and Coconut', 'Mandeln, Nüsse und Kokos', 'Migdały, orzechy i kokos'],
+  '0475': ['Кунжут и миндаль', 'Кунжут і мигдаль', 'Sesame and Almonds', 'Sesam und Mandeln', 'Sezam i migdały'],
+  '0435': ['Ореховая россыпь', 'Горіховий розсип', 'A Scatter of Nuts', 'Verstreute Nüsse', 'Orzechy w rozsypce'],
+  '0444-2': ['Три конфеты крупным планом', 'Три цукерки крупним планом', 'Three Chocolates Up Close', 'Drei Pralinen aus der Nähe', 'Trzy praliny z bliska'],
+  '0448-2': ['Бархат какао', 'Оксамит какао', 'Cocoa Velvet', 'Kakaosamt', 'Kakaowy aksamit'],
+  '0406-5': ['Орехи и миндальные пластинки', 'Горіхи й мигдальні пластівці', 'Nuts and Sliced Almonds', 'Nüsse und Mandelblättchen', 'Orzechy i płatki migdałowe']
+};
+for (const id of chocolatePhotos) {
   const index = window.PHOTOS.findIndex(photo => photo.id === id);
-  for (const [language, name] of Object.entries(chocolateNames)) {
-    COPY[language].titles[index] = name + ' · ' + String(position + 1).padStart(2, '0');
+  const titles = chocolateTitles[id.slice('handmade-chocolates-'.length)];
+  for (const [position, language] of ['ru', 'uk', 'en', 'de', 'pl'].entries()) {
+    COPY[language].titles[index] = titles[position];
   }
-});
+}
 order.push(...chocolatePhotos);
 collections.push({
   id: 'handmade-chocolates',

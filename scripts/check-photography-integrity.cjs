@@ -9,7 +9,7 @@ for(const [i,group] of result.groups.entries()){
  if(i<result.covers.length){const photo=result.coverPhotos.find(p=>p.id===result.covers[i]);assert.ok(photo,'Missing category cover: '+group);assert.ok(photo.original,'Missing cover original: '+group);}
 }
 for(const collection of result.collections){
- assert.ok(result.photos.some(p=>p.id===collection.cover),'Missing collection cover: '+collection.id);
+ assert.ok(result.coverPhotos.some(p=>p.id===collection.cover && p.original),'Missing collection cover: '+collection.id);
  for(const id of collection.photos)assert.ok(result.photos.some(p=>p.id===id),'Missing photograph '+id+' in '+collection.id);
 }
 console.log('Verified all 8 categories, category covers, collection covers and gallery photographs.');
