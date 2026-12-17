@@ -351,3 +351,13 @@ h1,h2,h3,.collection-card strong,.direction-card strong{letter-spacing:normal;fo
 
 /* Both author text areas share the section right edge. */
 #about.about-photographer .about-identity>p{width:100%;max-width:none}
+
+@media (width > 700px) {
+  #gallery .photo-card img {
+    aspect-ratio: var(--photo-row-ratio, auto);
+  }
+
+  #gallery .photo-card[style*="--photo-row-ratio"] img {
+    object-fit: cover;
+  }
+}
