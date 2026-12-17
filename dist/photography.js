@@ -278,7 +278,7 @@ const chocolatePhotos = [
   'handmade-chocolates-0436',
   'handmade-chocolates-0454',
   'handmade-chocolates-0350',
-  'handmade-chocolates-0346',
+  'handmade-chocolates-0406-5',
   'handmade-chocolates-0433',
   'handmade-chocolates-0434',
   'handmade-chocolates-0446-2',
@@ -288,7 +288,7 @@ const chocolatePhotos = [
   'handmade-chocolates-0444-2',
   'handmade-chocolates-0448-2',
   'handmade-chocolates-0390-2',
-  'handmade-chocolates-0406-5',
+  'handmade-chocolates-0346',
 ];
 const chocolateCover = 'handmade-chocolates-0428-2';
 groups.push('product');
