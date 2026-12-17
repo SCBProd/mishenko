@@ -93,6 +93,7 @@ sources["handmade-chocolates-0466"] = chocolateDirectory + "_DSC0466.jpg";
 sources["handmade-chocolates-0475"] = chocolateDirectory + "_DSC0475.jpg";
 sources["handmade-chocolates-0485"] = chocolateDirectory + "_DSC0485.jpg";
 sources["handmade-chocolates-0484"] = chocolateDirectory + "_DSC0484.jpg";
+sources["anastasia-3439"] = "photography-originals/anastasia-3439-2802a44fc7b4a703.png";
 const authorOriginals=[{id:'author-portrait'}];
 const audit=[...data,...authorOriginals].map(p=>{const source=sources[p.id];return {id:p.id,source:source||null,exists:!!source&&fs.existsSync(source),bytes:source&&fs.existsSync(source)?fs.statSync(source).size:0};});
 if(require.main===module){fs.writeFileSync('photo-originals-audit.json',JSON.stringify(audit,null,2));console.log(JSON.stringify({count:audit.length,found:audit.filter(p=>p.exists).length,totalMiB:Math.round(audit.reduce((sum,p)=>sum+p.bytes,0)/1048576),missing:audit.filter(p=>!p.exists)},null,2));}
